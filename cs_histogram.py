@@ -384,7 +384,7 @@ def build_days_since_management_bar_figure(df_days_since):
         x='days_since',      # Value on x-axis
         y='name',            # Locality on y-axis
         orientation='h',     # Horizontal bars
-        labels={'name': 'Localidade', 'days_since': 'Dias desde última gestão'},
+        labels={'name': 'Localidade', 'days_since': 'Dias desde último manejo'},
         title='Dias desde último manejo por localidade',
         template='plotly_dark'
     )
