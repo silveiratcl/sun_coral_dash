@@ -32,20 +32,23 @@ class Database:
 
     def _build_connection_string(self):
         """Build properly encoded connection string"""
-        username = quote_plus(os.getenv('DB_USER'))
-        password = quote_plus(os.getenv('DB_PASSWORD'))
-        host = os.getenv('DB_HOST')
-        
+        username = quote_plus(str(os.getenv('DB_USER', '')).strip())
+        password = quote_plus(str(os.getenv('DB_PASSWORD', '')).strip())
+        host = str(os.getenv('DB_HOST', '')).strip()
+        port = str(os.getenv('DB_PORT', '3306')).strip()
+        database = quote_plus(str(os.getenv('DB_NAME', '')).strip())
+        connect_timeout = str(os.getenv('DB_CONNECT_TIMEOUT', '10')).strip()
+
         # Handle IPv6 addresses
         if os.getenv('DB_USE_IPV6', '').lower() == 'true' and ':' in host and not host.startswith('['):
             host = f"[{host}]"
-            
+
         return (
             f"mysql+pymysql://{username}:{password}@"
-            f"{host}:{os.getenv('DB_PORT', '3306')}/"
-            f"{quote_plus(os.getenv('DB_NAME'))}"
+            f"{host}:{port}/"
+            f"{database}"
             "?charset=utf8mb4"
-            "&connect_timeout=10"
+            f"&connect_timeout={connect_timeout}"
             "&ssl_disabled=true"
         )
 
